@@ -67,6 +67,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .metric strong{display:block;font-size:1.45em}
 .bubble{display:inline-block;padding:3px 10px;border-radius:999px;background:#fff1cf;color:#7b5b06;font-size:.9em}
 .small{font-size:.92em}
+
+.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.labgrid>*{min-width:0}.rulecard{background:white;border:1px solid #c9dce5;border-radius:10px;padding:12px;margin:10px 0}.rulecard label{margin:10px 0}.linktext{font-size:.9em;color:#345e73;background:#e5eff5;padding:6px 9px;border-radius:6px}.flow4{width:100%;height:auto;display:block}.flow4 text{font-size:14px;fill:#20354c;text-anchor:middle}.flow4 .shape{fill:#fff;stroke:#8da9ba;stroke-width:1.5}.flow4 .path{stroke:#7892a5;stroke-width:2;fill:none;marker-end:url(#arrow4)}.flow4 .active .shape{fill:#176b58;stroke:#176b58}.flow4 .active text{fill:white;font-weight:bold}.flow4 .path.active{stroke:#176b58;stroke-width:4}.stage.active{background:#204e77;color:white;border-color:#204e77;box-shadow:0 0 0 3px #a3c6e5;transform:none}.loopflow{display:grid;gap:5px;max-width:400px;margin:auto;text-align:center}.loopflow .stage{padding:7px}.loopbody{border:2px dashed #6b9c8c;border-radius:12px;padding:10px;display:grid;gap:5px}.looparrow{color:#496b7c;line-height:1.2}.log{height:240px;overflow:auto;background:#20354c;color:#e7f6f3;border-radius:10px;padding:12px;font-size:14px}.log div{padding:5px 0;border-bottom:1px solid #ffffff22}.log div:last-child{color:#ffe29b;font-weight:bold}.totalmetric{background:#176b58;color:white;padding:14px;border-radius:12px}.totalmetric strong{font-size:2.1em;display:block}.subtotalmetric{background:white;border:2px solid #9bb8d0;padding:14px;border-radius:12px}.subtotalmetric strong{font-size:1.8em;display:block}.progress{height:12px;background:#d2e1e9;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:#24785f;transition:width .3s}.order-row.active{background:#ffe3a1;outline:2px solid #b67d14;outline-offset:-2px}.order-row.done{background:#d9eee2}.iterationBanner{background:#284d72;color:white;border-radius:10px;padding:10px;margin:12px 0}.codelegend{display:grid;gap:5px}.codelegend div{padding:6px;background:#fff;border-radius:6px}.debugresult{font-size:1.4em;font-weight:bold}.debugresult.ok{color:#246e55}.debugresult.warn{color:#994c26}button:disabled{opacity:.45;cursor:default}@media(max-width:720px){.labgrid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.counterBox{grid-template-columns:1fr 1fr}.panel{padding:12px}.node{min-width:0}.animWrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -96,27 +98,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
     <section>
       <h2>互動 01｜商業規則實驗室</h2>
       <p>門市希望「會員且消費滿 1,000 元，而且不是特價商品」才可以享優惠。先預測，再改變顧客資料與運算符號，觀察結果。</p>
-      <div class="grid">
-        <div class="panel">
-          <h3>顧客資料</h3>
-          <label><input type="checkbox" id="member" checked> 是會員</label>
-          <label>消費金額 <input id="amount" type="number" min="0" max="999999" value="1200"> 元</label>
-          <label><input type="checkbox" id="sale"> 是特價商品</label>
-          <h3>我的規則</h3>
-          <label>會員資格 <select id="op"><option>AND</option><option>OR</option></select> 消費滿額</label>
-          <label>商品限制 <select id="not"><option value="not">NOT 特價商品</option><option value="sale">是特價商品</option><option value="none">不檢查商品限制</option></select></label>
-          <label>我的預測 <select id="prediction"><option value="">請先預測</option><option value="yes">享有優惠</option><option value="no">沒有優惠</option></select></label>
-          <div class="actions"><button id="run4">執行規則</button><button id="reset4" class="secondary">重設</button></div>
+      <div class="labgrid">
+        <div class="panel mint"><h3>判斷流程</h3>
+          <svg class="flow4" viewBox="0 0 440 340" role="img" aria-label="優惠資格判斷流程圖">
+            <defs><marker id="arrow4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7892a5"/></marker></defs>
+            <rect class="shape" x="170" y="8" width="100" height="30" rx="15"/><text x="220" y="28">開始</text>
+            <path class="path" d="M220 38V56"/><polygon class="shape" points="116,58 344,58 324,100 96,100"/><text x="220" y="84">讀取顧客資料</text>
+            <path class="path" d="M220 100V120"/><polygon class="shape" points="220,122 424,180 220,238 16,180"/><text x="220" y="174" id="cond4">組合條件</text><text x="220" y="194" id="cond4b"></text>
+            <path id="yespath4" class="path" d="M16 180H8V266H110V275"/><path id="nopath4" class="path" d="M424 180H432V266H330V275"/><text x="45" y="252">成立</text><text x="390" y="252">不成立</text>
+            <g id="yes4"><rect class="shape" x="25" y="277" width="170" height="34" rx="5"/><text x="110" y="299">享有優惠</text></g><g id="no4"><rect class="shape" x="245" y="277" width="170" height="34" rx="5"/><text x="330" y="299">沒有優惠</text></g>
+            <path class="path" d="M110 311V322H220V330"/><path class="path" d="M330 311V322H220"/><text x="220" y="338" style="font-size:11px">結束</text>
+          </svg>
+          <label>Step 3｜我的預測 <select id="prediction"><option value="">請先預測</option><option value="yes">享有優惠</option><option value="no">沒有優惠</option></select></label>
+          <div class="rulecard" id="result4" aria-live="polite">請先預測並執行。</div>
         </div>
-        <div class="panel mint">
-          <h3>判斷流程</h3>
-          <div class="flow">
-            <div class="node">讀取顧客資料</div>↓
-            <div class="node" id="cond4">組合條件</div>↓
-            <div class="branch"><div class="node" id="yes4">成立 → 享有優惠</div><div class="node" id="no4">不成立 → 沒有優惠</div></div>
-          </div>
-          <div id="result4" aria-live="polite">請先預測並執行。</div>
-          <pre id="code4"></pre>
+        <div class="panel"><h3>Step 1｜顧客資料</h3><p class="muted">設定輸入資料，A、B、C 對應下方的判斷規則。</p>
+          <div class="rulecard"><label><input type="checkbox" id="member" checked> A｜是會員 (member)</label><label>B｜消費金額 <input id="amount" type="number" min="0" max="999999" value="1200"> 元</label><label><input type="checkbox" id="sale"> C｜是特價商品 (sale)</label></div>
+          <div class="linktext" id="facts4"></div><div style="text-align:center">↓ 將資料代入條件</div>
+          <h3>Step 2｜我的規則</h3><div class="rulecard"><label>（A 是會員 <select id="op"><option>AND</option><option>OR</option></select> B 消費滿 1,000 元）</label><label>AND 商品限制：<select id="not"><option value="not">NOT C 特價商品</option><option value="sale">C 是特價商品</option><option value="none">不檢查商品限制</option></select></label><p class="muted">括號內先組合 A 與 B，再套用商品限制 C。</p></div>
+          <div class="actions"><button id="run4">執行規則</button><button id="reset4" class="secondary">重設</button></div>
+          <div id="codewrap4" hidden><h3>Python｜本次執行程式</h3><pre id="code4"></pre></div>
         </div>
       </div>
       <details><summary>思考題｜規則改錯會發生什麼？</summary><p>試試非會員但消費滿額的顧客，將 AND 改為 OR。再試試特價商品。如果取消 NOT 的限制，結果會怎樣？比較剛好 1,000 元和 999 元。注意「滿額」包含等於門檻。</p></details>
@@ -124,7 +125,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
     <section>
       <h2>互動 02｜多元情境小練習</h2>
-      <p>下面有四個生活化情境。每一題都不是單純背答案，而是要想：<strong>題目真正要表達的是 AND、OR，還是 NOT？</strong></p>
+      <p>下面有八個生活化情境。每一題都不是單純背答案，而是要想：<strong>題目真正要表達的是 AND、OR，還是 NOT？</strong></p>
       <div class="grid2" id="m4Cases"></div>
       <div class="actions" style="margin-top:12px"><button id="checkCases">檢查答案</button><button id="resetCases" class="secondary">全部重設</button></div>
       <div id="casesFeedback" class="muted" aria-live="polite">完成後按「檢查答案」。</div>
@@ -135,19 +136,33 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <p>這一組題目比較像是課堂即時檢查。請先判斷，再看回饋。答錯沒關係，重點是能說出為什麼。</p>
       <div class="grid" id="m4Quiz"></div>
       <div class="actions" style="margin-top:12px"><button id="submitQuiz">批改這一組</button><button id="resetQuiz" class="secondary">重新作答</button></div>
-      <div id="quizScore" aria-live="polite" class="muted">本區共有 6 題。</div>
+      <div id="quizScore" aria-live="polite" class="muted">本區共有 9 題。</div>
     </section>
   </div>
 
   <div id="m5">
     <section>
-      <h2>M5｜生活中的迴圈</h2>
+      <h2>M5｜迴圈與迭代（Loops and Iteration）</h2>
       <p>你每天都在使用迴圈，只是沒有特別把它叫作迴圈。當同一套動作需要重複做很多次，我們就可以把它整理成一套流程。</p>
       <div class="grid">
         <div class="panel"><h3>上課點名</h3><p>拿出名單 → 叫下一位同學 → 記錄出席 → 回到名單。</p><strong>何時停止？</strong> 名單上的同學全部點完。<p class="muted">同樣的動作，換不同的人。</p></div>
         <div class="panel"><h3>折衣服</h3><p>拿一件衣服 → 折好 → 收起來 → 再拿一件。</p><strong>何時停止？</strong> 籃子裡沒有衣服。<p class="muted">不必事先知道有幾件衣服。</p></div>
         <div class="panel mint"><h3>超商結帳</h3><p>掃描商品 → 取得價格 → 加入總金額 → 掃描下一件。</p><strong>何時停止？</strong> 所有商品都掃描完。<p class="muted">除了重複處理，還需要記住前面的金額。</p></div>
       </div>
+      <h3>Loop 與 Iteration 有什麼不同？</h3><div class="rulecard"><strong>Loop（迴圈）</strong>：整個重複處理結構。<div class="grid" style="margin-top:10px"><div class="panel mint">Iteration 1<br>點第一位同學</div><div class="panel mint">Iteration 2<br>點第二位同學</div><div class="panel mint">Iteration 3<br>點第三位同學</div></div><p>每完整執行一次迴圈內的動作，就是一次 Iteration（迭代）。</p></div>
+      <h3>從生活到 Python for 迴圈</h3><div class="grid">
+      <div class="panel"><h4>上課點名</h4><p>資料：整份名單 students<br>每次：一位同學 student<br>動作：叫姓名、記錄出席<br>停止：名單取完</p><pre>for student in students:
+    call_name(student)
+    record_attendance(student)</pre></div>
+      <div class="panel"><h4>折衣服</h4><p>資料：籃內衣服 basket<br>每次：一件衣服 item<br>動作：折好、收起<br>停止：衣服取完</p><pre>for item in basket:
+    fold(item)
+    put_away(item)</pre></div>
+      <div class="panel mint"><h4>超商結帳</h4><p>資料：商品價格 prices<br>每次：一件商品價格 price<br>動作：累計金額<br>停止：價格取完</p><pre>total = 0
+for price in prices:
+    total = total + price
+print(total)</pre></div></div>
+      <p class="muted">點名與折衣服的函式為動作示意；不必學習如何定義函式。</p><div class="rulecard"><h4>for 的結構</h4><pre><span style="color:#ffda89">for</span> <span style="color:#93e4b6">student</span> <span style="color:#ffda89">in</span> <span style="color:#a6d8ff">students</span>:
+    call_name(student)</pre><div class="codelegend"><div>student：這一次取出的資料</div><div>students：整份待處理資料</div><div>縮排內：每次迭代要執行的動作</div></div><p>for 會自動依序取出資料；全部取完即停止，不需要另寫停止判斷。</p></div>
       <h3>想一想｜每次都做一樣的事，結果也會一樣嗎？</h3>
       <p>假設你到超商買了飲料 35 元、飯糰 40 元、茶葉蛋 15 元。店員每次掃描的動作相同，但價格不同。</p>
       <div class="scroll"><table><thead><tr><th>商品</th><th>這次價格</th><th>累計（加上前面的金額）</th><th>覆蓋（只留下這次金額）</th></tr></thead><tbody><tr><td>飲料</td><td>35</td><td>0 + 35 = 35</td><td>35</td></tr><tr><td>飯糰</td><td>40</td><td>35 + 40 = 75</td><td>40</td></tr><tr><td>茶葉蛋</td><td>15</td><td>75 + 15 = 90</td><td>15</td></tr></tbody></table></div>
@@ -165,81 +180,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <h2>互動 01｜迴圈動畫實驗室</h2>
       <p>現在把超商掃描商品的概念換成小店逐筆處理訂單。這一段專門看「迴圈執行的順序」。你可以一步一步走，也可以自動播放。請特別觀察：<strong>先檢查、再讀資料、再計算、再累計、最後回到開頭。</strong></p>
       <div class="animWrap">
-        <div class="panel">
-          <h3>訂單資料</h3>
-          <div class="scroll">
-            <table>
-              <thead><tr><th>訂單</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>
-              <tbody id="loopRows"></tbody>
-            </table>
-          </div>
-          <div class="counterBox">
-            <div class="metric"><span class="small">目前索引</span><strong id="loopIndex">0</strong></div>
-            <div class="metric"><span class="small">目前小計</span><strong id="loopSubtotal">0</strong></div>
-            <div class="metric"><span class="small">已處理筆數</span><strong id="loopCount">0</strong></div>
-            <div class="metric"><span class="small">累計總額</span><strong id="loopTotal">0</strong></div>
-          </div>
-          <label>總額更新方式
-            <select id="loopMode">
-              <option value="add">總額 = 總額 + 小計（累加）</option>
-              <option value="replace">總額 = 小計（覆蓋）</option>
-            </select>
-          </label>
-          <div class="actions">
-            <button id="loopNext">下一步</button>
-            <button id="loopAuto">自動播放</button>
-            <button id="loopPause" class="ghost">暫停</button>
-            <button id="loopReset" class="secondary">重設</button>
-          </div>
-          <div id="loopExplain" class="bubble" aria-live="polite">準備開始：先初始化，再進入迴圈。</div>
+        <div class="panel"><h3>訂單資料</h3><div class="scroll"><table><thead><tr><th>訂單</th><th>單價</th><th>數量</th><th>小計</th><th>狀態</th></tr></thead><tbody id="loopRows"></tbody></table></div>
+          <div class="iterationBanner" id="iteration5">迴圈開始前</div>
+          <div class="counterBox"><div class="subtotalmetric">本次小計 subtotal<strong id="loopSubtotal">—</strong><small>只代表目前這筆</small></div><div class="totalmetric">累計總額 total<strong id="loopTotal">0 元</strong><small>保留前面結果</small></div></div>
+          <div class="rulecard" id="equation5">等待初始化</div><div>已處理筆數：<strong id="loopCount">0 / 3</strong></div><div class="progress"><span id="progress5" style="width:0%"></span></div>
+          <div class="actions" style="margin-top:15px"><button id="loopNext">下一步</button><button id="loopAuto">自動播放</button><button id="loopPause" class="ghost">暫停</button><button id="loopReset" class="secondary">重設</button></div>
         </div>
-        <div class="panel mint">
-          <h3>迴圈執行順序</h3>
-          <div class="timeline">
-            <div class="stage" id="st0">初始化</div>
-            <div class="stage" id="st1">還有資料？</div>
-            <div class="stage" id="st2">讀取目前訂單</div>
-            <div class="stage" id="st3">計算小計</div>
-            <div class="stage" id="st4">更新總額</div>
-            <div class="stage" id="st5">筆數 + 1</div>
-            <div class="stage" id="st6">回到迴圈</div>
-            <div class="stage" id="st7">輸出結果</div>
-          </div>
-          <pre id="loopCode"></pre>
-        </div>
-      </div>
-      <details><summary>這個動畫要看什麼？</summary><p>1. 不是一開始就算總額，而是先初始化。</p><p>2. 每處理一筆，都會回到「還有資料嗎？」這個判斷。</p><p>3. 「累加」和「覆蓋」都能執行，但只有累加符合彙總需求。</p></details>
+        <div class="panel mint"><h3>迴圈執行順序</h3><div class="loopflow"><div class="stage" id="st0">初始化</div><div class="looparrow">↓</div><div class="loopbody"><div class="stage" id="st1">還有資料？</div><div class="looparrow">↓ 有</div><div class="stage" id="st2">讀取目前訂單</div><div class="looparrow">↓</div><div class="stage" id="st3">計算小計</div><div class="stage" id="st4">更新總額</div><div class="stage" id="st5">筆數 + 1</div><div class="stage" id="st6">↻ 回到迴圈起點</div></div><div class="looparrow">↓ 沒有下一筆時</div><div class="stage" id="st7">輸出結果</div></div><h3>逐步執行紀錄</h3><div id="loopLog" class="log" role="log" aria-live="polite">等待開始</div></div>
+      </div><h3>Python 程式對照</h3><pre id="loopCode">orders = [(120, 2), (350, 1), (80, 3)]
+total = 0
+count = 0
+for price, qty in orders:
+    subtotal = price * qty
+    total = total + subtotal
+    count = count + 1
+print(total, count)</pre><p class="muted">動畫中的「還有資料？」是 for 自動取出下一筆的概念示意。</p>
     </section>
-
-    <section>
-      <h2>互動 02｜結帳批次處理</h2>
-      <p>延續小店結帳助手：先算每筆小計，再彙整所有訂單。本實驗觀察重複與累計，也加入「預測」讓同學先想再做。</p>
-      <div class="grid">
-        <div class="panel">
-          <h3>設定區</h3>
-          <label>總額初始值 <select id="initial"><option value="0">0</option><option value="100">100</option></select></label>
-          <label>重複範圍 <select id="scope"><option value="all">全部訂單</option><option value="one">只處理第一筆</option></select></label>
-          <label>總額更新 <select id="acc"><option value="add">總額 = 總額 + 小計（累加）</option><option value="replace">總額 = 小計（覆蓋）</option></select></label>
-          <label>預測最後總額 <input type="number" id="predict5" min="0" placeholder="金額"> 元</label>
-          <div class="actions"><button id="step5">執行下一筆</button><button id="all5">執行剩餘全部</button><button id="reset5" class="secondary">重新開始</button></div>
-        </div>
-        <div class="panel mint">
-          <h3>執行流程</h3>
-          <div class="flow">
-            <div class="node">初始化總額與筆數</div>↓
-            <div class="node" id="loop5">還有待處理訂單？</div>↓
-            <div class="node">讀取 → 計算 → 更新總額</div>↺
-            <div class="node">全部完成 → 輸出統計</div>
-          </div>
-          <div class="big" id="total5" aria-live="polite">總額：0 元</div>
-          <div id="count5">已處理：0 / 3 筆</div>
-          <pre id="code5"></pre>
-          <div id="feedback5" aria-live="polite"></div>
-        </div>
-      </div>
-      <h3>逐筆執行紀錄</h3>
-      <div class="scroll"><table><thead><tr><th>訂單</th><th>小計</th><th>更新前總額</th><th>更新後總額</th></tr></thead><tbody id="trace"></tbody></table></div>
-      <details><summary>思考題｜為什麼最後只剩一筆的金額？</summary><p>將總額更新改為「覆蓋」，執行全部訂單。比較每次更新前後的數值，再改回累加。兩種方式都可以執行，但只有符合需求的方式才正確。</p><p>再試試初始值不是 0，或只處理第一筆，觀察最後結果。</p></details>
+    <section><h2>互動 02｜迴圈除錯實驗室</h2><p>門市今天有五筆訂單，正確營業收入為 1,500 元。下面的程式可能有錯，先執行，再修改設定，直到結果符合需求。</p>
+      <div class="scroll"><table><thead><tr><th>訂單</th><th>O1</th><th>O2</th><th>O3</th><th>O4</th><th>O5</th></tr></thead><tbody><tr><th>金額</th><td>200</td><td>350</td><td>180</td><td>320</td><td>450</td></tr></tbody></table></div>
+      <div class="labgrid" style="margin-top:14px"><div class="panel"><h3>選擇異常案例</h3><label>案例 <select id="debugCase"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><h3>修改程式設定</h3><label>初始化位置 <select id="debugPos"><option value="outside">迴圈之前</option><option value="inside">每次迭代內</option></select></label><label>初始值 <select id="debugInit"><option value="0">0</option><option value="100">100</option></select></label><label>處理範圍 <select id="debugScope"><option value="all">全部訂單</option><option value="one">第一筆</option></select></label><label>總額更新 <select id="debugAcc"><option value="add">total = total + amount</option><option value="replace">total = amount</option></select></label><div class="actions"><button id="debugRun">執行目前程式</button><button id="debugReset" class="secondary">還原案例</button></div></div><div class="panel mint"><h3>目前的 Python 程式</h3><pre id="debugCode"></pre><div class="grid2"><div class="rulecard">標準收入<strong class="big" style="display:block">1,500 元</strong></div><div class="rulecard">執行結果<div id="debugTotal" class="debugresult">—</div></div></div><div id="debugFeedback" aria-live="polite">請先執行程式。</div></div></div>
+      <h3>執行紀錄</h3><div class="scroll"><table><thead><tr><th>訂單</th><th>金額</th><th>更新前</th><th>更新後</th></tr></thead><tbody id="debugTrace"></tbody></table></div><p class="muted">思考：是初始化、累計方式、處理範圍，還是初始值出了問題？</p>
     </section>
   </div>
 
@@ -265,27 +225,25 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <script>
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('zh-TW');
 /* M4 section 1 */
-function clear4(){$('yes4').classList.remove('active');$('no4').classList.remove('active');$('result4').textContent='請先預測並執行。';$('code4').textContent='';$('cond4').textContent='組合條件'}
-for(const id of ['member','amount','sale','op','not','prediction'])$(id).oninput=clear4;
-$('run4').onclick=()=>{
-  const raw=$('amount').value;
-  if(raw===''||!Number.isFinite(+raw)||+raw<0||+raw>999999){$('result4').textContent='請輸入 0～999999 的有效金額。';return}
-  const m=$('member').checked,a=+raw>=1000,s=$('sale').checked,o=$('op').value,n=$('not').value,p=$('prediction').value;
-  if(!p){$('result4').textContent='請先選擇你的預測。';return}
-  const b=o==='AND'?m&&a:m||a,allow=n==='not'?!s:n==='sale'?s:true,actual=b&&allow,expected=m&&a&&!s;
-  $('cond4').textContent=`會員 ${m?'成立':'不成立'} ${o} 滿額 ${a?'成立':'不成立'}；商品限制 ${allow?'通過':'未通過'}`;
-  $('yes4').classList.toggle('active',actual);$('no4').classList.toggle('active',!actual);
-  $('result4').innerHTML=`你的結果：<strong>${actual?'享有優惠':'沒有優惠'}</strong>。預測${(p==='yes')===actual?'一致':'不一致'}；與門市需求<span class="${actual===expected?'ok':'warn'}">${actual===expected?'一致':'不一致'}</span>。`;
-  $('code4').textContent=`eligible = (member ${o.toLowerCase()} amount >= 1000)${n==='not'?' and not sale':n==='sale'?' and sale':''}\nif eligible:\n    print("享有優惠")\nelse:\n    print("沒有優惠")`;
-};
-$('reset4').onclick=()=>{$('member').checked=true;$('amount').value=1200;$('sale').checked=false;$('op').value='AND';$('not').value='not';$('prediction').value='';clear4()};
+function clear4(){
+ for(const id of ['yes4','no4','yespath4','nopath4']) $(id).classList.remove('active');
+ $('result4').textContent='請先預測並執行。';$('codewrap4').hidden=true;$('code4').textContent='';$('cond4').textContent=`(A ${$('op').value} B)${$('not').value==='none'?'':' AND '+($('not').value==='not'?'NOT C':'C')}`;$('cond4b').textContent='等待執行';
+ const raw=$('amount').value; $('facts4').textContent=`A 會員：${$('member').checked?'True':'False'} ｜ B 滿額：${raw===''?'未輸入':+raw>=1000?'True':'False'} ｜ C 特價：${$('sale').checked?'True':'False'}`;
+}
+for(const id of ['member','amount','sale','op','not','prediction']) $(id).oninput=clear4;
+$('run4').onclick=()=>{const raw=$('amount').value;if(raw===''||!Number.isFinite(+raw)||+raw<0||+raw>999999){$('result4').textContent='請輸入 0～999999 的有效金額。';return}const m=$('member').checked,a=+raw>=1000,s=$('sale').checked,o=$('op').value,n=$('not').value,p=$('prediction').value;if(!p){$('result4').textContent='請先選擇你的預測。';return}const actual=(o==='AND'?m&&a:m||a)&&(n==='not'?!s:n==='sale'?s:true),expected=m&&a&&!s;clear4();$('cond4b').textContent=actual?'True｜成立':'False｜不成立';$(actual?'yes4':'no4').classList.add('active');$(actual?'yespath4':'nopath4').classList.add('active');$('result4').textContent=`你的結果：${actual?'享有優惠':'沒有優惠'}。預測${(p==='yes')===actual?'一致':'不一致'}；本筆資料與門市需求${actual===expected?'一致':'不一致'}。`;$('code4').textContent=`member = ${m?'True':'False'}\namount = ${Number(raw)}\nsale = ${s?'True':'False'}\n\neligible = (member ${o.toLowerCase()} amount >= 1000)${n==='not'?' and not sale':n==='sale'?' and sale':''}\nif eligible:\n    print("享有優惠")\nelse:\n    print("沒有優惠")`;$('codewrap4').hidden=false};
+$('reset4').onclick=()=>{$('member').checked=true;$('amount').value=1200;$('sale').checked=false;$('op').value='AND';$('not').value='not';$('prediction').value='';clear4()};clear4();
 
 /* M4 cases */
 const caseData=[
   {tag:'情境 01',title:'會員折扣',text:'只有「是會員」而且「消費滿 800 元」才有折扣。',options:['AND','OR','NOT'],answer:'AND',exp:'兩個條件都要成立，所以是 AND。'},
   {tag:'情境 02',title:'活動資格',text:'是學生，或者持有活動券，就可以參加工作坊。',options:['AND','OR','NOT'],answer:'OR',exp:'只要其中一個成立即可，所以是 OR。'},
   {tag:'情境 03',title:'商品限制',text:'不是特價商品，才可以使用折價券。',options:['AND','OR','NOT'],answer:'NOT',exp:'題目強調「不是」，就是 NOT 的概念。'},
-  {tag:'綜合',title:'外送免運',text:'消費滿 300 元，而且不是偏遠地區，才可免運。',options:['AND + NOT','OR + NOT','只有 AND'],answer:'AND + NOT',exp:'要同時滿足滿額，並且「不是偏遠地區」，所以是 AND + NOT。'}
+  {tag:'情境 04',title:'外送免運',text:'消費滿 300 元，而且不是偏遠地區，才可免運。',options:['AND + NOT','OR + NOT','只有 AND'],answer:'AND + NOT',exp:'要同時滿足滿額，並且「不是偏遠地區」，所以是 AND + NOT。'},
+  {tag:'情境 05',title:'員工全勤獎金',text:'沒有遲到，而且沒有請假，才能領取全勤獎金。',options:['OR + NOT','AND + NOT','只有 AND'],answer:'AND + NOT',exp:'not late and not leave：兩項都必須不成立。'},
+  {tag:'情境 06',title:'優惠身分',text:'是學生或年滿 65 歲，可以購買優惠票。',options:['NOT','AND','OR'],answer:'OR',exp:'student or age >= 65：至少一項成立。'},
+  {tag:'情境 07',title:'網路訂單',text:'已付款，而且訂單未取消，才可以出貨。',options:['AND + NOT','OR + NOT','只有 OR'],answer:'AND + NOT',exp:'paid and not cancelled：已付款且未取消。'},
+  {tag:'情境 08',title:'校園活動',text:'是本校學生或本校教職員，而且已完成報名，才能參加活動。',options:['只有 OR','OR + AND','AND + NOT'],answer:'OR + AND',exp:'(student or staff) and registered：先確認身分，再確認報名。'}
 ];
 $('m4Cases').innerHTML=caseData.map((c,i)=>`<div class="panel light" id="case${i}"><div class="pill">${c.tag}</div><h3>${c.title}</h3><p>${c.text}</p><label>我選： <select id="caseSel${i}"><option value="">請選擇</option>${c.options.map(o=>`<option>${o}</option>`).join('')}</select></label><div class="muted" id="caseFb${i}">尚未檢查</div></div>`).join('');
 $('checkCases').onclick=()=>{
@@ -307,7 +265,10 @@ const quizData=[
   {q:'「是學生，或者是合作企業員工，可享折扣」正確邏輯是？',opts:['AND','OR','NOT'],ans:'OR',exp:'符合其中一種身分即可。'},
   {q:'非會員但滿額時，如果把 AND 寫成 OR，會怎樣？',opts:['仍無優惠','可能錯誤給優惠','程式不能執行'],ans:'可能錯誤給優惠',exp:'OR 會讓只滿足其中一項的人也通過。'},
   {q:'「滿 1,000 元」通常應該使用哪一個比較？',opts:['> 1000','>= 1000','= 1000'],ans:'>= 1000',exp:'滿額通常包含剛好等於門檻。'},
-  {q:'特價商品不可折扣，最適合放進哪種概念？',opts:['OR','NOT','只要 IF'],ans:'NOT',exp:'通常會寫成 not sale。'}
+  {q:'特價商品不可折扣，最適合放進哪種概念？',opts:['OR','NOT','只要 IF'],ans:'NOT',exp:'通常會寫成 not sale。'},
+  {q:'員工必須完成教育訓練，而且通過測驗，才能取得證書。如果誤將 AND 寫成 OR，可能造成什麼結果？',opts:['所有員工都無法取得證書','只完成其中一項的員工也可能取得證書','程式一定無法執行'],ans:'只完成其中一項的員工也可能取得證書',exp:'OR 只要求至少一項成立。'},
+  {q:'學生或志工可以免費入場。某人同時具有兩種身分，可以免費入場嗎？',opts:['可以','不可以，只能符合一項','必須另外增加 AND'],ans:'可以',exp:'OR 包含兩項同時成立的情況。'},
+  {q:'會員或持有優惠券者可享折扣，但特價商品除外。會員購買特價商品仍取得折扣，最可能的原因是？',opts:['商品價格太低','沒有正確處理特價商品限制','會員和優惠券應改為 AND'],ans:'沒有正確處理特價商品限制',exp:'商品限制應適用於整個優惠資格。'}
 ];
 $('m4Quiz').innerHTML=quizData.map((q,i)=>`<div class="quiz-item" id="quizBox${i}"><h4>第 ${i+1} 題</h4><p>${q.q}</p>${q.opts.map((o,j)=>`<label><input type="radio" name="quiz${i}" value="${o}"> ${o}</label>`).join('')}<div class="muted" id="quizFb${i}">尚未作答</div></div>`).join('');
 $('submitQuiz').onclick=()=>{
@@ -323,85 +284,15 @@ $('submitQuiz').onclick=()=>{
   });
   $('quizScore').innerHTML=`已作答 ${answered} / ${quizData.length} 題，答對 <strong>${correct}</strong> 題。`;
 };
-$('resetQuiz').onclick=()=>{quizData.forEach((q,i)=>{document.querySelectorAll(`input[name="quiz${i}"]`).forEach(el=>el.checked=false);$('quizBox'+i).classList.remove('correct','incorrect');$('quizFb'+i).textContent='尚未作答'});$('quizScore').textContent='本區共有 6 題。'};
+$('resetQuiz').onclick=()=>{quizData.forEach((q,i)=>{document.querySelectorAll(`input[name="quiz${i}"]`).forEach(el=>el.checked=false);$('quizBox'+i).classList.remove('correct','incorrect');$('quizFb'+i).textContent='尚未作答'});$('quizScore').textContent='本區共有 9 題。'};
 
-/* M5 shared data */
+
 const orders=[[120,2],[350,1],[80,3]];
-
-/* M5 animation */
-$('loopRows').innerHTML=orders.map((r,i)=>`<tr id="loopRow${i}" class="order-row"><td>O${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[0]*r[1]}</td></tr>`).join('');
-let anim={stage:0,shown:0,index:0,total:0,count:0,subtotal:0,playing:false,timer:null,finished:false};
-function renderLoopCode(){
-  $('loopCode').textContent=`total = 0\ncount = 0\nfor price, qty in orders:\n    subtotal = price * qty\n    total = ${$('loopMode').value==='add'?'total + subtotal':'subtotal'}\n    count = count + 1\nprint(total, count)`;
-}
-function paintLoop(){
-  for(let i=0;i<8;i++) $('st'+i).classList.remove('active','done');
-  $('st'+anim.shown)?.classList.add('active');
-  orders.forEach((r,i)=>{const row=$('loopRow'+i);row.classList.remove('active','done'); if(i<anim.index) row.classList.add('done'); if(i===anim.index && anim.shown>=2 && anim.shown<=5 && !anim.finished) row.classList.add('active');});
-  $('loopIndex').textContent=anim.index>=orders.length||anim.shown<2?'-':anim.index+1;
-  $('loopSubtotal').textContent=fmt(anim.subtotal);
-  $('loopCount').textContent=anim.count;
-  $('loopTotal').textContent=fmt(anim.total);
-  renderLoopCode();
-}
-function loopMessage(msg){$('loopExplain').textContent=msg}
-function resetLoop(){
-  clearInterval(anim.timer); anim={stage:0,shown:0,index:0,total:0,count:0,subtotal:0,playing:false,timer:null,finished:false};
-  paintLoop(); loopMessage('準備開始：先初始化，再進入迴圈。');
-}
-function stepLoop(){
-  if(anim.finished) return;
-  const mode=$('loopMode').value;
-  anim.shown=anim.stage;
-  switch(anim.stage){
-    case 0:
-      anim.total=0; anim.count=0; anim.subtotal=0; loopMessage('第 1 步：先初始化 total 和 count。'); anim.stage=1; break;
-    case 1:
-      if(anim.index<orders.length){loopMessage(`第 2 步：還有資料，準備處理第 ${anim.index+1} 筆訂單。`); anim.stage=2;}
-      else {anim.stage=7; loopMessage('沒有剩餘資料，準備輸出最後結果。');}
-      break;
-    case 2:
-      anim.subtotal=0; loopMessage(`第 3 步：讀取第 ${anim.index+1} 筆訂單（單價 ${orders[anim.index][0]}，數量 ${orders[anim.index][1]}）。`); anim.stage=3; break;
-    case 3:
-      anim.subtotal=orders[anim.index][0]*orders[anim.index][1]; loopMessage(`第 4 步：計算小計，得到 ${fmt(anim.subtotal)} 元。`); anim.stage=4; break;
-    case 4:
-      const previous=anim.total; anim.total = mode==='add' ? anim.total + anim.subtotal : anim.subtotal;
-      loopMessage(mode==='add' ? `第 5 步：累加：${fmt(previous)} + ${fmt(anim.subtotal)} = ${fmt(anim.total)} 元。` : `第 5 步：你選的是「覆蓋」，所以 total 被改成 ${fmt(anim.total)}。`);
-      anim.stage=5; break;
-    case 5:
-      anim.count++; loopMessage(`第 6 步：已處理筆數 +1，目前 count = ${anim.count}。`); anim.stage=6; break;
-    case 6:
-      anim.index++; loopMessage('第 7 步：回到迴圈起點，再檢查是否還有下一筆資料。'); anim.stage=1; break;
-    case 7:
-      anim.finished=true; loopMessage(`完成：總額 ${fmt(anim.total)} 元，共處理 ${anim.count} 筆。${mode==='replace'?' 你會發現覆蓋雖然能執行，但不符合累計需求。':''}`); break;
-  }
-  paintLoop();
-}
-function autoLoop(){
-  if(anim.playing) return;
-  if(anim.finished) return;
-  anim.playing=true;
-  anim.timer=setInterval(()=>{stepLoop(); if(anim.finished){clearInterval(anim.timer);anim.playing=false}},900);
-}
-$('loopNext').onclick=stepLoop; $('loopAuto').onclick=autoLoop; $('loopPause').onclick=()=>{clearInterval(anim.timer);anim.playing=false;loopMessage('已暫停，可繼續按「下一步」或「自動播放」。')}; $('loopReset').onclick=resetLoop; $('loopMode').onchange=resetLoop; resetLoop();
-
-/* M5 batch processing */
-let idx=0,total=0,trace=[]; 
-function limit(){return $('scope').value==='all'?orders.length:1}
-function render5(){
-  const done=idx>=limit();
-  $('total5').textContent='總額：'+fmt(total)+' 元';
-  $('count5').textContent=`已處理：${idx} / ${orders.length} 筆`;
-  $('trace').innerHTML=trace.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
-  $('step5').disabled=done; $('all5').disabled=done;
-  $('loop5').textContent=done?'重複範圍已完成':'還有待處理訂單？';
-  $('code5').textContent=`total = ${$('initial').value}\ncount = 0\nfor price, qty in ${$('scope').value==='all'?'orders':'orders[:1]'}:\n    subtotal = price * qty\n    total = ${$('acc').value==='add'?'total + ':''}subtotal\n    count = count + 1\nprint(total, count)`;
-  $('feedback5').textContent=done?`需求標準：3 筆、830 元。你的結果${idx===3&&total===830?'符合':'不符合'}需求。${$('predict5').value!==''?' 預測與執行結果'+(+$('predict5').value===total?'一致':'不一致')+'。':''}`:'請逐筆觀察總額的變化。';
-}
-function reset5(){idx=0;total=+$('initial').value;trace=[];render5()}
-function step5(){if(idx>=limit())return;const [p,q]=orders[idx],s=p*q,b=total;total=$('acc').value==='add'?total+s:s;idx++;trace.push([`O${idx}`,s,b,total]);render5()}
-$('step5').onclick=step5;$('all5').onclick=()=>{while(idx<limit())step5()};$('reset5').onclick=reset5;
-for(const id of ['initial','scope','acc'])$(id).onchange=reset5;$('predict5').oninput=render5;reset5();
-</script>
-</body>
-</html>
+const frames=[{stage:0,i:-1,count:0,total:0,sub:null,eq:'0 元',msg:'初始化：total = 0，count = 0'}];
+let sum=0;orders.forEach(([p,q],i)=>{const sub=p*q,old=sum;const add=(stage,count,total,subtotal,eq,msg)=>frames.push({stage,i,count,total,sub:subtotal,eq,msg});add(1,i,old,null,'等待計算',`檢查：還有第 ${i+1} 筆訂單`);add(2,i,old,null,'等待計算',`讀取 O${i+1}：單價 ${p}，數量 ${q}`);add(3,i,old,sub,`${p} × ${q} = ${sub}`,`計算小計：${p} × ${q} = ${sub}`);sum+=sub;add(4,i,sum,sub,`${old} + ${sub} = ${sum}`,`更新總額：${old} + ${sub} = ${sum}`);add(5,i+1,sum,sub,`${old} + ${sub} = ${sum}`,`筆數：${i} + 1 = ${i+1}`);add(6,i+1,sum,sub,`${old} + ${sub} = ${sum}`,`第 ${i+1} 次迭代完成，回到起點`)});frames.push({stage:1,i:3,count:3,total:830,sub:null,eq:'全部訂單已處理',msg:'檢查：沒有下一筆資料'},{stage:7,i:3,count:3,total:830,sub:null,eq:'最終收入 830 元',msg:'輸出結果：830 元，共 3 筆'});
+let cursor=-1,timer=null;function pause(){if(timer!==null)clearInterval(timer);timer=null;$('loopAuto').disabled=cursor===frames.length-1;$('loopPause').disabled=true}
+function renderLoop(){const f=frames[cursor]||{stage:-1,i:-1,count:0,total:0,sub:null,eq:'等待初始化'};for(let i=0;i<8;i++)$('st'+i).classList.toggle('active',i===f.stage);$('loopRows').innerHTML=orders.map(([p,q],i)=>`<tr class="order-row ${i===f.i&&f.stage>=2&&f.stage<=5?'active':i<f.count?'done':''}"><td>O${i+1}</td><td>${p}</td><td>${q}</td><td>${p*q}</td><td>${i<f.count?'已完成':i===f.i&&f.stage>=2?'處理中':'等待'}</td></tr>`).join('');$('iteration5').textContent=f.stage===7?'迴圈結束':f.i<0?'迴圈開始前':f.i>=3?'檢查結束條件':`Iteration ${f.i+1}｜第 ${f.i+1} 次迭代`;$('loopSubtotal').textContent=f.sub===null?'—':fmt(f.sub)+' 元';$('loopTotal').textContent=fmt(f.total)+' 元';$('loopCount').textContent=f.count+' / 3';$('progress5').style.width=(f.count/3*100)+'%';$('equation5').textContent=f.eq;$('loopLog').innerHTML=cursor<0?'等待開始':frames.slice(0,cursor+1).map((x,i)=>`<div>${String(i+1).padStart(2,'0')}｜${x.msg}</div>`).join('');$('loopLog').scrollTop=$('loopLog').scrollHeight;$('loopNext').disabled=cursor>=frames.length-1;if(cursor>=frames.length-1)pause()}
+function next(){if(cursor<frames.length-1){cursor++;renderLoop()}}$('loopNext').onclick=()=>{pause();next()};$('loopAuto').onclick=()=>{if(timer!==null||cursor>=frames.length-1)return;$('loopAuto').disabled=true;$('loopPause').disabled=false;next();if(cursor<frames.length-1)timer=setInterval(next,850)};$('loopPause').onclick=pause;$('loopReset').onclick=()=>{pause();cursor=-1;$('loopAuto').disabled=false;renderLoop()};pause();renderLoop();
+const debugOrders=[200,350,180,320,450],debugCases=[['inside','0','all','add'],['outside','0','all','replace'],['outside','0','one','add'],['outside','100','all','add']];const debugIds=['debugPos','debugInit','debugScope','debugAcc'];
+function debugSettings(){return debugIds.map(id=>$(id).value)}function debugPreview(){const [pos,init,scope,acc]=debugSettings();$('debugCode').textContent=`orders = [200, 350, 180, 320, 450]\n${pos==='outside'?'total = '+init+'\n':''}for amount in ${scope==='all'?'orders':'orders[:1]'}:\n${pos==='inside'?'    total = '+init+'\n':''}    total = ${acc==='add'?'total + amount':'amount'}\nprint(total)`;$('debugTotal').textContent='—';$('debugTotal').className='debugresult';$('debugFeedback').textContent='請執行目前程式。';$('debugTrace').innerHTML=''}function debugReset(){debugCases[+$('debugCase').value].forEach((v,i)=>$(debugIds[i]).value=v);debugPreview()}$('debugCase').onchange=debugReset;$('debugReset').onclick=debugReset;debugIds.forEach(id=>$(id).onchange=debugPreview);$('debugRun').onclick=()=>{const [pos,init,scope,acc]=debugSettings();let total=+init;const data=scope==='all'?debugOrders:debugOrders.slice(0,1);$('debugTrace').innerHTML=data.map((a,i)=>{if(pos==='inside')total=+init;const old=total;total=acc==='add'?total+a:a;return `<tr><td>O${i+1}</td><td>${a}</td><td>${old}</td><td>${total}</td></tr>`}).join('');const ok=total===1500&&data.length===5;$('debugTotal').textContent=fmt(total)+' 元';$('debugTotal').className='debugresult '+(ok?'ok':'warn');$('debugFeedback').textContent=ok?'結果符合需求！請解釋你修改了什麼，以及為什麼。':`已處理 ${data.length} / 5 筆；結果不符合需求，請檢查執行紀錄並修改設定。`};debugReset();
+</script></body></html>

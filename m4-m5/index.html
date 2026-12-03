@@ -79,9 +79,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </header>
 <main>
   <nav>
-    <a href="#m4">M4 商業規則</a>
-    <a href="#m5">M5 重複處理 ↓</a>
-    <a href="#m6">課程收尾</a>
+    <button type="button" id="tab4" aria-pressed="true">M4 商業規則</button>
+    <button type="button" id="tab5" aria-pressed="false" class="secondary">M5 重複處理</button>
+    <button type="button" id="tab6" aria-pressed="false" class="secondary">課程收尾</button>
   </nav>
 
   <div id="m4">
@@ -100,22 +100,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <p>門市希望「會員且消費滿 1,000 元，而且不是特價商品」才可以享優惠。先預測，再改變顧客資料與運算符號，觀察結果。</p>
       <div class="labgrid">
         <div class="panel mint"><h3>判斷流程</h3>
-          <svg class="flow4" viewBox="0 0 440 340" role="img" aria-label="優惠資格判斷流程圖">
-            <defs><marker id="arrow4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7892a5"/></marker></defs>
+          <svg class="flow4" viewBox="0 0 440 378" role="img" aria-label="優惠資格判斷流程圖">
+            <defs><marker id="arrow4" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7892a5"/></marker></defs>
             <rect class="shape" x="170" y="8" width="100" height="30" rx="15"/><text x="220" y="28">開始</text>
             <path class="path" d="M220 38V56"/><polygon class="shape" points="116,58 344,58 324,100 96,100"/><text x="220" y="84">讀取顧客資料</text>
             <path class="path" d="M220 100V120"/><polygon class="shape" points="220,122 424,180 220,238 16,180"/><text x="220" y="174" id="cond4">組合條件</text><text x="220" y="194" id="cond4b"></text>
             <path id="yespath4" class="path" d="M16 180H8V266H110V275"/><path id="nopath4" class="path" d="M424 180H432V266H330V275"/><text x="45" y="252">成立</text><text x="390" y="252">不成立</text>
             <g id="yes4"><rect class="shape" x="25" y="277" width="170" height="34" rx="5"/><text x="110" y="299">享有優惠</text></g><g id="no4"><rect class="shape" x="245" y="277" width="170" height="34" rx="5"/><text x="330" y="299">沒有優惠</text></g>
-            <path class="path" d="M110 311V322H220V330"/><path class="path" d="M330 311V322H220"/><text x="220" y="338" style="font-size:11px">結束</text>
+            <path class="path" d="M110 311V326H220V342"/><path d="M330 311V326H220" fill="none" stroke="#7892a5" stroke-width="2"/><rect class="shape" x="170" y="344" width="100" height="28" rx="14"/><text x="220" y="363">結束</text>
           </svg>
-          <label>Step 3｜我的預測 <select id="prediction"><option value="">請先預測</option><option value="yes">享有優惠</option><option value="no">沒有優惠</option></select></label>
+          <label>我的預測 <select id="prediction"><option value="">請先預測</option><option value="yes">享有優惠</option><option value="no">沒有優惠</option></select></label>
           <div class="rulecard" id="result4" aria-live="polite">請先預測並執行。</div>
         </div>
-        <div class="panel"><h3>Step 1｜顧客資料</h3><p class="muted">設定輸入資料，A、B、C 對應下方的判斷規則。</p>
-          <div class="rulecard"><label><input type="checkbox" id="member" checked> A｜是會員 (member)</label><label>B｜消費金額 <input id="amount" type="number" min="0" max="999999" value="1200"> 元</label><label><input type="checkbox" id="sale"> C｜是特價商品 (sale)</label></div>
-          <div class="linktext" id="facts4"></div><div style="text-align:center">↓ 將資料代入條件</div>
-          <h3>Step 2｜我的規則</h3><div class="rulecard"><label>（A 是會員 <select id="op"><option>AND</option><option>OR</option></select> B 消費滿 1,000 元）</label><label>AND 商品限制：<select id="not"><option value="not">NOT C 特價商品</option><option value="sale">C 是特價商品</option><option value="none">不檢查商品限制</option></select></label><p class="muted">括號內先組合 A 與 B，再套用商品限制 C。</p></div>
+        <div class="panel"><h3>顧客資料</h3>
+          <label><input type="checkbox" id="member" checked> 是會員</label>
+          <label>消費金額 <input id="amount" type="number" min="0" max="999999" value="1200"> 元</label>
+          <label><input type="checkbox" id="sale"> 是特價商品</label>
+          <h3>我的規則</h3>
+          <p class="muted">將上方顧客資料代入下列規則（滿額指消費滿 1,000 元）。</p>
+          <label>會員資格 <select id="op"><option>AND</option><option>OR</option></select> 消費滿額</label>
+          <label>商品限制 <select id="not"><option value="not">NOT 特價商品</option><option value="sale">是特價商品</option><option value="none">不檢查商品限制</option></select></label>
           <div class="actions"><button id="run4">執行規則</button><button id="reset4" class="secondary">重設</button></div>
           <div id="codewrap4" hidden><h3>Python｜本次執行程式</h3><pre id="code4"></pre></div>
         </div>
@@ -140,7 +144,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
     </section>
   </div>
 
-  <div id="m5">
+  <div id="m5" hidden>
     <section>
       <h2>M5｜迴圈與迭代（Loops and Iteration）</h2>
       <p>你每天都在使用迴圈，只是沒有特別把它叫作迴圈。當同一套動作需要重複做很多次，我們就可以把它整理成一套流程。</p>
@@ -203,7 +207,7 @@ print(total, count)</pre><p class="muted">動畫中的「還有資料？」是 f
     </section>
   </div>
 
-  <div id="m6">
+  <div id="m6" hidden>
     <section>
       <h2>從 M1 到 M6｜整合與驗證</h2>
       <div class="flow">
@@ -224,14 +228,16 @@ print(total, count)</pre><p class="muted">動畫中的「還有資料？」是 f
 <footer>115-1 商業軟體與程式應用｜M4–M5 課堂互動教材</footer>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('zh-TW');
+function showTab(n){for(const x of [4,5,6]){ $('m'+x).hidden=x!==n; $('tab'+x).setAttribute('aria-pressed',String(x===n)); $('tab'+x).classList.toggle('secondary',x!==n); }}
+for(const n of [4,5,6]) $('tab'+n).onclick=()=>showTab(n);
+showTab(4);
 /* M4 section 1 */
 function clear4(){
  for(const id of ['yes4','no4','yespath4','nopath4']) $(id).classList.remove('active');
- $('result4').textContent='請先預測並執行。';$('codewrap4').hidden=true;$('code4').textContent='';$('cond4').textContent=`(A ${$('op').value} B)${$('not').value==='none'?'':' AND '+($('not').value==='not'?'NOT C':'C')}`;$('cond4b').textContent='等待執行';
- const raw=$('amount').value; $('facts4').textContent=`A 會員：${$('member').checked?'True':'False'} ｜ B 滿額：${raw===''?'未輸入':+raw>=1000?'True':'False'} ｜ C 特價：${$('sale').checked?'True':'False'}`;
+ $('result4').textContent='請先預測並執行。';$('codewrap4').hidden=true;$('code4').textContent='';$('cond4').textContent=`會員 ${$('op').value} 滿額`;$('cond4b').textContent=$('not').value==='none'?'不檢查商品限制':$('not').value==='not'?'AND NOT 特價商品':'AND 是特價商品';
 }
 for(const id of ['member','amount','sale','op','not','prediction']) $(id).oninput=clear4;
-$('run4').onclick=()=>{const raw=$('amount').value;if(raw===''||!Number.isFinite(+raw)||+raw<0||+raw>999999){$('result4').textContent='請輸入 0～999999 的有效金額。';return}const m=$('member').checked,a=+raw>=1000,s=$('sale').checked,o=$('op').value,n=$('not').value,p=$('prediction').value;if(!p){$('result4').textContent='請先選擇你的預測。';return}const actual=(o==='AND'?m&&a:m||a)&&(n==='not'?!s:n==='sale'?s:true),expected=m&&a&&!s;clear4();$('cond4b').textContent=actual?'True｜成立':'False｜不成立';$(actual?'yes4':'no4').classList.add('active');$(actual?'yespath4':'nopath4').classList.add('active');$('result4').textContent=`你的結果：${actual?'享有優惠':'沒有優惠'}。預測${(p==='yes')===actual?'一致':'不一致'}；本筆資料與門市需求${actual===expected?'一致':'不一致'}。`;$('code4').textContent=`member = ${m?'True':'False'}\namount = ${Number(raw)}\nsale = ${s?'True':'False'}\n\neligible = (member ${o.toLowerCase()} amount >= 1000)${n==='not'?' and not sale':n==='sale'?' and sale':''}\nif eligible:\n    print("享有優惠")\nelse:\n    print("沒有優惠")`;$('codewrap4').hidden=false};
+$('run4').onclick=()=>{const raw=$('amount').value;if(raw===''||!Number.isFinite(+raw)||+raw<0||+raw>999999){$('result4').textContent='請輸入 0～999999 的有效金額。';return}const m=$('member').checked,a=+raw>=1000,s=$('sale').checked,o=$('op').value,n=$('not').value,p=$('prediction').value;if(!p){$('result4').textContent='請先選擇你的預測。';return}const actual=(o==='AND'?m&&a:m||a)&&(n==='not'?!s:n==='sale'?s:true),expected=m&&a&&!s;clear4();$(actual?'yes4':'no4').classList.add('active');$(actual?'yespath4':'nopath4').classList.add('active');$('result4').textContent=`你的結果：${actual?'享有優惠':'沒有優惠'}。預測${(p==='yes')===actual?'一致':'不一致'}；本筆資料與門市需求${actual===expected?'一致':'不一致'}。`;$('code4').textContent=`member = ${m?'True':'False'}\namount = ${Number(raw)}\nsale = ${s?'True':'False'}\n\neligible = (member ${o.toLowerCase()} amount >= 1000)${n==='not'?' and not sale':n==='sale'?' and sale':''}\nif eligible:\n    print("享有優惠")\nelse:\n    print("沒有優惠")`;$('codewrap4').hidden=false};
 $('reset4').onclick=()=>{$('member').checked=true;$('amount').value=1200;$('sale').checked=false;$('op').value='AND';$('not').value='not';$('prediction').value='';clear4()};clear4();
 
 /* M4 cases */
